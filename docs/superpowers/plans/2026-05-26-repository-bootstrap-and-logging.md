@@ -4,7 +4,7 @@
 
 **Goal:** Initialize the CodeFlow repository, add baseline project documentation, establish daily progress and commit log maintenance files, and push the initial state to the new GitHub remote.
 
-**Architecture:** Treat the repository as a design-first project seed. Keep product references, project skills, design docs, and progress records in version control while excluding brainstorm session artifacts and secrets. Use a lightweight documentation system centered on `README.md`, `CHANGELOG.md`, and a daily progress log so every future commit updates durable project records.
+**Architecture:** Treat the repository as a design-first project seed. Keep product references, design docs, and progress records in version control while excluding local tool directories, brainstorm session artifacts, and secrets. Use a lightweight documentation system centered on `README.md`, `CHANGELOG.md`, and a daily progress log so every future commit updates durable project records.
 
 **Tech Stack:** Git, GitHub remote, Markdown documentation, PowerShell commands on Windows
 
@@ -42,14 +42,13 @@ CodeFlow is a Windows-first AI coding desktop client project currently in the de
 
 - `CodeFlow_PRD.md`: product requirements document
 - `CodeFlow_TechDesign.md`: technical architecture design
-- `.trae/skills/`: project-level workflow skills
 - `docs/superpowers/specs/`: approved design specifications
 - `docs/superpowers/plans/`: implementation plans
 - `docs/progress/`: daily progress records
 
 ## Current Phase
 
-The repository currently contains product definition, technical design, workflow skills, and the approved Windows MVP design. The product application code has not been scaffolded yet.
+The repository currently contains product definition, technical design, approved design documents, and implementation planning records. The product application code has not been scaffolded yet.
 
 ## First Approved Build Target
 
@@ -115,7 +114,6 @@ All notable changes to this project are recorded in this file.
 
 ### Added
 - Imported product requirement and technical design documents
-- Added project-level `.trae/skills`
 - Added approved Windows MVP design spec
 - Added repository bootstrap plan
 ```
@@ -175,7 +173,6 @@ Expected: a commit containing the persistent project logging files.
 **Files:**
 - Add existing: `CodeFlow_PRD.md`
 - Add existing: `CodeFlow_TechDesign.md`
-- Add existing: `.trae/skills/**`
 - Add existing: `docs/superpowers/specs/2026-05-26-codeflow-windows-mvp-design.md`
 - Add existing: `docs/superpowers/plans/2026-05-26-repository-bootstrap-and-logging.md`
 - Modify: `README.md`
@@ -211,7 +208,7 @@ Append:
 ```md
 ## Repository Tracking Notes
 
-- Git repository bootstrap includes PRD, technical design, project skills, design spec, and implementation plan
+- Git repository bootstrap includes PRD, technical design, design spec, and implementation plan
 - `.superpowers/` remains excluded because it only contains brainstorming session artifacts
 ```
 
@@ -220,7 +217,7 @@ Append:
 Run:
 
 ```powershell
-git add CodeFlow_PRD.md CodeFlow_TechDesign.md .trae docs README.md CHANGELOG.md
+git add CodeFlow_PRD.md CodeFlow_TechDesign.md docs README.md CHANGELOG.md
 ```
 
 Expected: the product docs, project skills, spec, plan, and tracking docs are staged while `.superpowers/` remains untracked.
@@ -233,7 +230,7 @@ Run:
 git status --short
 ```
 
-Expected: tracked docs and `.trae` files are staged; `.superpowers/` is not staged.
+Expected: tracked docs are staged while local-only directories such as `.superpowers/` and `.trae/` are not staged.
 
 - [ ] **Step 6: Commit the approved design artifacts**
 
