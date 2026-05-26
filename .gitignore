@@ -1,5 +1,6 @@
 # Leading / only applies to matches at the repository root.
 /.superpowers/
+/.trae/
 
 # Environment and local secrets
 .env
